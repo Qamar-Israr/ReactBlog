@@ -9,7 +9,7 @@ export class AuthServices{
         this.account=new Account(this.client)
     }
 
-    async CreateAccount({email,password,name}){
+    async createAccount({email,password,name}){
         try {
             const userAccount=await this.account.create({
                 userId: ID.unique(),
@@ -24,6 +24,7 @@ export class AuthServices{
             }
         } catch (error) {
             console.log("error in CreateAccount authservices-file",error);
+            throw error;
         }
     }
 
@@ -32,6 +33,7 @@ export class AuthServices{
             return await this.account.createEmailPasswordSession({ email, password });
         } catch (error) {
             console.log("error in login authservices-file",error)
+            throw error;
         }
     }
 
@@ -40,6 +42,7 @@ export class AuthServices{
             return await this.account.get();
         } catch (error) {
             console.log("error in getCurrentUser authservices-file",error)
+        
         }
 
         return null;
@@ -50,11 +53,12 @@ export class AuthServices{
             await this.account.deleteSessions()
         } catch (error) {
             console.log("error in logout authservices-file",error)
+            throw error;
         }
     }
 
 }
 
-const useAuthServices=new AuthServices();
+const authServices=new AuthServices();
 
-export default useAuthServices;
+export default authServices;
