@@ -23,7 +23,7 @@ export default function PostForm({ post }) {
             const file = data.image[0] ? await databaseServ.uploadFile(data.image[0]) : null;
 
             if (file) {
-                databaseServ.deleteBlog(post.featuredImage);
+                databaseServ.deleteFile(post.featuredImage);
             }
 
             const dbPost = await databaseServ.updateBlog(post.$id, {
